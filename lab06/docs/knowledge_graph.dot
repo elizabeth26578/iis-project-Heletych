@@ -1,0 +1,12 @@
+digraph KG {
+ graph [rankdir=LR,bgcolor="white",pad=.15,nodesep=.32,ranksep=.55];
+ node [shape=box, style="rounded,filled", color="#7994A5", fillcolor="#EEF3F6", fontname="DejaVu Sans", fontsize=12, margin=".12,.08"];
+ edge [fontname="DejaVu Sans",fontsize=11,color="#536875",arrowsize=.75];
+ car [label="Автомобіль A"]; engine [label="Двигун A"]; cooling [label="Система\nохолодження A"]; thermostat [label="Термостат A"];
+ car -> engine [label="містить"]; engine -> cooling [label="містить"]; cooling -> thermostat [label="містить"];
+ car -> thermostat [label="містить (виведено)",style=dashed,color="#207E7B",fontcolor="#207E7B",constraint=false];
+ fail [label="Заклинювання\nтермостата", fillcolor="#FBEFDE", color="#BD995D"]; symptom [label="Перегрів\nдвигуна"]; action [label="Заміна\nтермостата"];
+ fail -> symptom [label="спричиняє"]; fail -> action [label="усувається_механічно"];
+ symptom -> fail [label="може_спричинятися",style=dashed,color="#207E7B",fontcolor="#207E7B",constraint=false];
+ fail -> action [label="усувається",style=dashed,color="#207E7B",fontcolor="#207E7B",constraint=false];
+}

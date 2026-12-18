@@ -1,0 +1,12 @@
+digraph TBox {
+ graph [rankdir=BT, bgcolor="white", pad="0.15", nodesep=.16, ranksep=.35, labelloc=t, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin=".12,.08", color="#7591A0", fillcolor="#EEF3F6"];
+ edge [color="#637986", arrowhead=empty, arrowsize=.7];
+ root [label="Сутність", fillcolor="#DCE7EE"];
+ diag [label="Діагностична\nсутність"]; tech [label="Технічна\nсутність"];
+ sign [label="Діагностична\nознака"]; act [label="Дія"]; fault [label="Несправність"]; comp [label="Компонент\nавтомобіля"];
+ sym [label="Симптом"]; dtc [label="DTC"]; da [label="Діагностична\nдія"]; ra [label="Ремонтна\nдія"]; mech [label="Механічна\nнесправність"]; elect [label="Електрична\nнесправність"]; eln [label="Електронна\nнесправність"]; sens [label="Датчик"]; cool [label="Обслуговування\nохолодження"]; ckp [label="Датчик положення\nколінвала"];
+ {rank=same; diag; tech}; {rank=same; sign;act;fault;comp}; {rank=same;sym;dtc;da;ra;mech;elect;eln;sens};
+ diag -> root; tech -> root; sign -> diag; act -> diag; fault -> tech; comp -> tech; sym -> sign; dtc -> sign; da -> act; ra -> act; mech -> fault; elect -> fault; eln -> fault; sens -> comp; cool -> ra; ckp -> sens;
+ mech -> elect [dir=none, style=dashed, color="#B34444", label=" disjointWith", fontname="DejaVu Sans", fontsize=10, constraint=false];
+}
