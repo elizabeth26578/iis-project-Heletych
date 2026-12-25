@@ -1,0 +1,15 @@
+digraph hybrid {
+graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.25,ranksep=.46];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,margin=".20,.13",color="#486584",fillcolor="#eaf2fa",fontcolor="#152c45"];
+edge [color="#486584",fontname="DejaVu Sans",fontsize=10,arrowsize=.8];
+input [label="Єдиний вхід\nDTC, симптом, телеметрія",fillcolor="#d9eaf9"];
+rules [label="CLIPS · 27 правил\nгіпотеза, траса"];
+model [label="Дерево рішень\nклас + p, SHAP"];
+onto [label="Онтологія OWL-RL\n39 + 2 класи\nтипи, симптоми, кандидати",fillcolor="#d8eee7",color="#43816a"];
+arb [label="Арбітраж\n3 політики; поріг p = 1,00",fillcolor="#f8e9cb",color="#b08330"];
+check [label="Перевірка онтологією\nсумісність зони, DTC і симптомів",fillcolor="#d8eee7",color="#43816a"];
+out [label="Вихід\nзона або статус уточнення / відмова\nджерело, пояснення, можливі причини",fillcolor="#d9eaf9"];
+input -> {rules model onto}; {rank=same; rules model onto;}
+rules -> arb; model -> arb; arb -> check [label="кандидат"];
+onto -> check [label="граф знань"]; check -> out [label="дозволено / вето"];
+}

@@ -1,0 +1,12 @@
+test_missing_input (__main__.TestHybrid.test_missing_input) ... ok
+test_onto_veto (__main__.TestHybrid.test_onto_veto) ... ok
+test_ontology (__main__.TestHybrid.test_ontology) ... ok
+test_policies (__main__.TestHybrid.test_policies) ... ok
+test_questions (__main__.TestHybrid.test_questions) ... ok
+test_real_rules (__main__.TestHybrid.test_real_rules) ... ok
+test_shap (__main__.TestHybrid.test_shap) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.746s
+
+OK
